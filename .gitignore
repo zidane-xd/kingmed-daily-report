@@ -1,0 +1,5 @@
+# 云端日报部署忽略
+__pycache__/
+*.pyc
+.env
+*.log
