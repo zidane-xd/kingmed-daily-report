@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-金域医学沈阳 · 云端兜底版日报
+金域医学沈阳 · 云端兜底版日报 (Plan B)
 用于 GitHub Actions 定时运行，电脑关机时保证日报不中断
-每天 8:30 (UTC+8) 触发，通过企业微信 webhook 推送文本版日报
+每天 10:00 (UTC+8) 触发，仅当 Plan A 未推送时才补发
+通过企业微信 webhook 推送文本版日报
 """
 
 import os
