@@ -268,14 +268,39 @@ def generate_report(tenders):
 
 # ===== 主流程 =====
 
+def check_already_sent():
+    """检查 Plan A 是否已经发送今日日报"""
+    sent_file = "report_sent.txt"
+    today = datetime.now().strftime("%Y-%m-%d")
+    try:
+        if os.path.exists(sent_file):
+            with open(sent_file, "r") as f:
+                sent_date = f.read().strip()
+            if sent_date == today:
+                print(f"[检查] Plan A 已在 {sent_date} 推送日报，跳过云端补发")
+                return True
+            else:
+                print(f"[检查] 上次推送日期: {sent_date}，今日 {today} 未推送，继续执行")
+        else:
+            print(f"[检查] 未找到 report_sent.txt，继续执行")
+    except Exception as e:
+        print(f"[检查] 读取标记文件失败: {e}，继续执行（宁可重复不发不到）")
+    return False
+
+
 def main():
     print(f"\n{'='*60}")
-    print(f"金域医学沈阳 · 云端日报脚本启动")
+    print(f"金域医学沈阳 · 云端日报脚本启动 (Plan B 兜底)")
     print(f"时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"{'='*60}\n")
 
     if not WEBHOOK_KEY:
         print("[错误] 未设置 WECOM_WEBHOOK_KEY 环境变量！")
+        return
+
+    # Step 0: 检查 Plan A 是否已发送
+    if check_already_sent():
+        print("[跳过] 今日日报已由 Plan A 推送，Plan B 不执行")
         return
 
     # Step 1: 数据抓取
