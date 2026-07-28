@@ -2,8 +2,8 @@ name: 金域医学沈阳 · 每日情报日报
 
 on:
   schedule:
-    # 每天 UTC 0:30 = 北京时间 8:30
-    - cron: "30 0 * * *"
+    # 每天 UTC 2:00 = 北京时间 10:00（Plan B 兜底，仅当 Plan A 未推送时触发）
+    - cron: "0 2 * * *"
   workflow_dispatch:  # 手动触发
 
 jobs:
